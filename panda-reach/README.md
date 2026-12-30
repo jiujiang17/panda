@@ -39,11 +39,23 @@ uv run run.py --goal 0.50 0.30 0.25
 ## 自己训练（可选）
 
 ```powershell
-uv run train.py --steps 200000 --out trained.zip
-uv run run.py --mode ppo --weights trained.zip --random --seed 5
+# 从头训练约 100 万步
+uv run train.py --steps 1000000 --out checkpoints/ppo_100w.zip
+# 测试第一阶段的模型
+uv run run.py --mode ppo --weights checkpoints/ppo_100w.zip --random --seed 42
+# 加载上一阶段的权重，再训练约 100 万步
+uv run train.py --steps 1000000 --init checkpoints/ppo_100w.zip --out checkpoints/ppo_200w.zip
+# 使用同一个目标比较效果
+uv run run.py --mode ppo --weights checkpoints/ppo_200w.zip --random --seed 42
 ```
 
-从已有网络权重开始可给训练命令加 `--init panda_ppo_reach_target.zip`。此时重新建立优化器。默认一个环境，每轮采样 512 步，实际训练按完整轮次结束。可用 `--envs 4` 增加环境数。短训练只适合验证流程，不能保证达到原模型效果。输出路径必须是尚不存在的 zip 文件。
+在项目根目录运行。新训练的权重放在 `checkpoints/`，其中的 zip 文件不纳入 Git。省略 `--out` 时保存为 `checkpoints/trained.zip`。每次训练结束时才保存，已有文件不会被覆盖。原版预训练权重仍在项目根目录，`model/` 存放机械臂几何模型。
+
+`--init` 只加载网络权重，重新建立优化器并从零计步。若想从原版初版模型开始，给第一条命令加 `--init panda_ppo_reach_target.zip`。默认一个环境，每轮采样 512 步，实际训练按完整轮次结束。可用 `--envs 4` 增加环境数。单个目标只能用于观察动作，评估成功率需测试多个目标。
+
+## 奖励函数对照实验
+
+单独运行 train.py 时仍使用原奖励，可加 `--reward progress` 切换候选奖励。成组实验由 [reward_study.py](reward_study.py) 管理，包含分阶段评估和断点续训。参见[短测结果、预算和操作说明](reward_study.md)。
 
 ## 来源与调整
 
