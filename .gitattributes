@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.stl binary
+*.zip binary
+*.obj text eol=lf
+
+# Resume checks may hash raw bytes of experiment sources.
+panda-*-study/*.py -text
+panda-quantum-study/third_party/cleanqrl/*.py -text

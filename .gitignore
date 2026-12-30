@@ -1,0 +1,35 @@
+# Local Python environments, caches and editor settings
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+/.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+/.md
+
+# Local training outputs. Keep MuJoCo model/ meshes and scene files in Git.
+**/checkpoints/*
+!**/checkpoints/.gitignore
+logs/
+*.log
+runs/
+wandb/
+*.zip
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+MUJOCO_LOG.TXT
+
+# Local writing and media
+/paper/
+/实验图与视频/
+~$*
+Thumbs.db
+.DS_Store
