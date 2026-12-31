@@ -1,0 +1,23 @@
+{
+  "reward": "progress",
+  "control": "absolute",
+  "group": "C",
+  "observation_dim": 20,
+  "seed": 42,
+  "envs": 4,
+  "targets": [
+    1000000,
+    5000000,
+    10000000,
+    20000000,
+    50000000,
+    100000000,
+    200000000,
+    400000000
+  ],
+  "sb3": "2.9.2",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "mujoco": "4.2.0",
+  "source": "d2d989e4d7d599b27d1c57168aa24ceb702e085fb736b2452138fef5acb170af"
+}

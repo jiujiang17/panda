@@ -1,0 +1,5 @@
+2026-12-31 14:41:39,006 group=Q3 seed=42 parameters=75572 target=32768 pilot=True
+2026-12-31 14:41:48,107 steps=2048 fps=225.2 epochs=10 actor_loss=-0.00443024 critic_loss=87.1782 explained_variance=0.0038228 mean_abs_correction=0.0177673
+2026-12-31 14:43:54,154 steps=32768 fps=242.5 epochs=160 actor_loss=-0.00413725 critic_loss=3.11229 explained_variance=0.85405 mean_abs_correction=0.0216569
+2026-12-31 14:44:10,690 target=32768 hits=0/32 median_min_mm=445.574 mean_saturation=0.000
+2026-12-31 14:44:10,690 Training and evaluation complete at 32768 steps

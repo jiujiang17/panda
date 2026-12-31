@@ -1,5 +1,57 @@
 # Panda 机械臂量子 Critic 对照实验
 
+## R 和 Q3 的配对实验
+
+先读 [项目交接与对话纪要](../AGENTS.md)。两组都保留 B 的 Actor 和 Critic，在价值分支上加一个残差，最终价值为 `Vc + 0.1 × Vr`。训练和默认评估均关闭积分补偿。只在训练期间使用额外的价值分支，直接回放只需要经典 Actor。
+
+| 部分 | R 经典残差 | Q3 量子残差 |
+| --- | --- | --- |
+| 编码 | 13 → 64 → 4，取 arctan | 相同 |
+| 核心 | 两个无偏置 4 → 4 线性层，各接 tanh | 两层四量子比特电路，测量四个 Z 期望值 |
+| 核心参数 | 32 | 32 |
+| 读出 | 4 → 64 → 1，最后一层初始化为零 | 相同 |
+| 总参数 | 75,572 | 75,572 |
+
+Actor 为 37,390 个参数，Critic 为 38,182 个参数，含 1,573 个残差参数。同一训练种子下，两组从与 B 相同的初始策略和价值预测出发。PPO 使用 4 个环境、每环境 512 步，每次采集 2,048 条样本，随机分成 8 个大小为 256 的小批次，重复 10 轮。折扣系数为 0.99，学习率为 0.0002。实现见 [residual_policy.py](residual_policy.py) 和 [train_residual.py](train_residual.py)。
+
+### 启动和续训
+
+在本目录执行 `uv sync --frozen --python 3.12`。先核对两台电脑的 `git rev-parse HEAD`。每台电脑只运行分配给自己的命令。两组共用一个分支，各自从头训练，正式训练每到累计 100 万步以及命令指定的终点保存模型，并在同一批 100 个目标上评估。
+
+```powershell
+# 电脑 1
+uv run --frozen train_residual.py --group Q3 --steps 10000000 --seed 42
+
+# 电脑 2
+uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
+```
+
+| 内容 | Q3 | R |
+| --- | --- | --- |
+| 正式存档目录 | `checkpoints/Q3/seed_42/` | `checkpoints/R/seed_42/` |
+| 正式日志 | `logs/Q3_seed_42.log` | `logs/R_seed_42.log` |
+| 短测目录 | `checkpoints/Q3/pilot_seed_42/` | `checkpoints/R/pilot_seed_42/` |
+| 短测日志 | [Q3 短测](logs/Q3_pilot_seed_42.log) | [R 短测](logs/R_pilot_seed_42.log) |
+
+- `--steps` 指累计目标，实际步数按完整的 2,048 步采样批次向上取整。每个存档目录都有配置和源码指纹 `config.json`、阶段模型 `step_步数.zip` 与逐目标测试 `eval_步数.csv`。过程存档 `latest.zip` 可能早于阶段模型。续训会按内部实际步数选择最新的一份。
+- 需要中断时等进度写入后停止进程。确认两台电脑都没有在运行同一组同一种子后，给同一启动命令加 `--resume`。恢复使用已保存的模型、优化器、仿真及随机数状态。更换种子会创建独立目录。不要覆盖另一台电脑已写入的同名实验。
+- 正式评估使用 10000–10099。短测用 `--pilot`，默认 32,768 步，目标为 20000–20031。已有短测模型可直接回放。需要复现短测时可选新种子。两个组的测试目标保持一致。
+- 日志的 `actor_loss` 和 `critic_loss` 是最近一次 PPO 更新的策略损失和价值损失。 `mean_abs_correction` 是更新后在该批前 256 条观测上测得的平均绝对修正量，包含 0.1 系数。它表示残差输出大小，不能单独用来证明性能提升。
+
+```powershell
+# 只读查看正式日志。Ctrl+C 退出日志查看
+Get-Content logs/Q3_seed_42.log -Tail 10 -Wait
+
+# 回放已保存的短测模型。去掉 --headless 可打开仿真窗口
+uv run --frozen run.py --group Q3 --folder checkpoints/Q3/pilot_seed_42 --steps 32768 --random --seed 20000 --headless
+
+# 正式训练已有 100 万步存档后，按训练种子 42、测试种子 10032 回放
+uv run --frozen run.py --group R --train-seed 42 --steps 1000000 --random --seed 10032 --headless
+
+# 检查三代策略的梯度、初始条件和续训
+uv run --frozen python -m unittest -v test_residual_policy test_quantum test_q2
+```
+
 ## Q2 正式对照
 
 Q2 从头训练至累计 1000 万步，种子 42。它沿用 B 和 Q1 的 13 维观测、经典 Actor、绝对关节角控制、奖励函数与 PPO 配置。没有接入推理阶段的自适应限幅。新增 [variants.py](variants.py) 负责构建和加载 Q2，保留 Q1 存档依赖的原始文件。

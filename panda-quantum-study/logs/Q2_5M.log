@@ -1,0 +1,186 @@
+2026-12-30T21:56:16 Q2 | seed 42 | absolute | Q1 reward | CPU
+Target 1000000
+Q2 parameters 38963
+Q2 steps=2048 elapsed=7.29s fps=280.9 epochs=10 circuit_delta_L2=0.05834982
+Q2 steps=34816 elapsed=131.01s fps=265.8 epochs=170 circuit_delta_L2=0.9614243
+Q2 steps=67584 elapsed=249.83s fps=270.5 epochs=330 circuit_delta_L2=0.7882423
+Q2 steps=100352 elapsed=365.81s fps=274.3 epochs=490 circuit_delta_L2=0.06515571
+Q2 steps=133120 elapsed=481.32s fps=276.6 epochs=650 circuit_delta_L2=0.06848462
+Q2 steps=165888 elapsed=595.03s fps=278.8 epochs=810 circuit_delta_L2=0.02879672
+Q2 steps=198656 elapsed=710.84s fps=279.5 epochs=970 circuit_delta_L2=0.04205924
+Q2 steps=231424 elapsed=849.88s fps=272.3 epochs=1130 circuit_delta_L2=0.08284001
+Q2 steps=264192 elapsed=962.63s fps=274.4 epochs=1290 circuit_delta_L2=0.1169307
+Q2 steps=296960 elapsed=1075.16s fps=276.2 epochs=1450 circuit_delta_L2=0.06931348
+Q2 steps=329728 elapsed=1199.41s fps=274.9 epochs=1610 circuit_delta_L2=0.07778222
+Q2 steps=362496 elapsed=1313.14s fps=276.1 epochs=1770 circuit_delta_L2=0.0883636
+Q2 steps=395264 elapsed=1481.24s fps=266.8 epochs=1930 circuit_delta_L2=0.05314003
+Q2 steps=428032 elapsed=1696.64s fps=252.3 epochs=2090 circuit_delta_L2=0.06126888
+Q2 steps=460800 elapsed=1919.15s fps=240.1 epochs=2250 circuit_delta_L2=0.06880987
+Q2 steps=493568 elapsed=2139.18s fps=230.7 epochs=2410 circuit_delta_L2=0.05472432
+Q2 steps=526336 elapsed=2374.74s fps=221.6 epochs=2570 circuit_delta_L2=0.04685272
+Q2 steps=559104 elapsed=2600.42s fps=215.0 epochs=2730 circuit_delta_L2=0.05988925
+Q2 steps=591872 elapsed=2792.28s fps=212.0 epochs=2890 circuit_delta_L2=0.07141568
+Q2 steps=624640 elapsed=2977.53s fps=209.8 epochs=3050 circuit_delta_L2=0.04657249
+Q2 steps=657408 elapsed=3146.29s fps=208.9 epochs=3210 circuit_delta_L2=0.05007574
+Q2 steps=690176 elapsed=3356.55s fps=205.6 epochs=3370 circuit_delta_L2=0.03889688
+Q2 steps=722944 elapsed=3510.58s fps=205.9 epochs=3530 circuit_delta_L2=0.04726592
+Q2 steps=755712 elapsed=3667.28s fps=206.1 epochs=3690 circuit_delta_L2=0.05310551
+Q2 steps=788480 elapsed=3783.05s fps=208.4 epochs=3850 circuit_delta_L2=0.06438166
+Q2 steps=821248 elapsed=3901.58s fps=210.5 epochs=4010 circuit_delta_L2=0.04228498
+Q2 steps=854016 elapsed=4020.94s fps=212.4 epochs=4170 circuit_delta_L2=0.03537341
+Q2 steps=886784 elapsed=4139.93s fps=214.2 epochs=4330 circuit_delta_L2=0.02259206
+Q2 steps=919552 elapsed=4297.47s fps=214.0 epochs=4490 circuit_delta_L2=0.04006614
+Q2 steps=952320 elapsed=4444.86s fps=214.3 epochs=4650 circuit_delta_L2=0.01964683
+Q2 steps=985088 elapsed=4634.91s fps=212.5 epochs=4810 circuit_delta_L2=0.03953135
+Q2 steps=1001472 elapsed=4736.65s fps=211.4 epochs=4890 circuit_delta_L2=0.01056101
+Q2 1000000 hits 0 / 100
+2026-12-30T23:16:32 Verified C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_1000000.zip
+Target 2000000
+Resume C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_1000000.zip 1001472
+Q2 parameters 38963
+Q2 steps=1003520 elapsed=13.28s fps=154.2 epochs=4900 circuit_delta_L2=0.003269083
+Q2 steps=1036288 elapsed=171.95s fps=202.5 epochs=5060 circuit_delta_L2=0.03990079
+Q2 steps=1069056 elapsed=301.31s fps=224.3 epochs=5220 circuit_delta_L2=0.03382629
+Q2 steps=1101824 elapsed=507.38s fps=197.8 epochs=5380 circuit_delta_L2=0.03507198
+Q2 steps=1134592 elapsed=722.59s fps=184.2 epochs=5540 circuit_delta_L2=0.04342731
+Q2 steps=1167360 elapsed=837.62s fps=198.0 epochs=5700 circuit_delta_L2=0.06200878
+Q2 steps=1200128 elapsed=950.45s fps=209.0 epochs=5860 circuit_delta_L2=0.05607968
+Q2 steps=1232896 elapsed=1067.13s fps=216.9 epochs=6020 circuit_delta_L2=0.04104957
+Q2 steps=1265664 elapsed=1183.59s fps=223.2 epochs=6180 circuit_delta_L2=0.08292531
+Q2 steps=1298432 elapsed=1300.70s fps=228.3 epochs=6340 circuit_delta_L2=0.03135817
+Q2 steps=1331200 elapsed=1418.91s fps=232.4 epochs=6500 circuit_delta_L2=0.06990211
+Q2 steps=1363968 elapsed=1535.94s fps=236.0 epochs=6660 circuit_delta_L2=0.06422111
+Q2 steps=1396736 elapsed=1651.48s fps=239.3 epochs=6820 circuit_delta_L2=0.06167701
+Q2 steps=1429504 elapsed=1766.60s fps=242.3 epochs=6980 circuit_delta_L2=0.06207
+Q2 steps=1462272 elapsed=1882.28s fps=244.8 epochs=7140 circuit_delta_L2=0.04910856
+Q2 steps=1495040 elapsed=1999.00s fps=246.9 epochs=7300 circuit_delta_L2=0.02949947
+Q2 steps=1527808 elapsed=2114.52s fps=248.9 epochs=7460 circuit_delta_L2=0.08492742
+Q2 steps=1560576 elapsed=2231.53s fps=250.5 epochs=7620 circuit_delta_L2=0.05384368
+Q2 steps=1593344 elapsed=2347.44s fps=252.1 epochs=7780 circuit_delta_L2=0.07533909
+Q2 steps=1626112 elapsed=2463.08s fps=253.6 epochs=7940 circuit_delta_L2=0.02550912
+Q2 steps=1658880 elapsed=2580.02s fps=254.8 epochs=8100 circuit_delta_L2=0.04270459
+Q2 steps=1691648 elapsed=2697.39s fps=255.9 epochs=8260 circuit_delta_L2=0.02980997
+Q2 steps=1724416 elapsed=2815.66s fps=256.8 epochs=8420 circuit_delta_L2=0.1044044
+Q2 steps=1757184 elapsed=2933.87s fps=257.6 epochs=8580 circuit_delta_L2=0.04098886
+Q2 steps=1789952 elapsed=3052.07s fps=258.3 epochs=8740 circuit_delta_L2=0.03710283
+Q2 steps=1822720 elapsed=3170.33s fps=259.0 epochs=8900 circuit_delta_L2=0.03806894
+Q2 steps=1855488 elapsed=3287.18s fps=259.8 epochs=9060 circuit_delta_L2=0.03448
+Q2 steps=1888256 elapsed=3402.61s fps=260.6 epochs=9220 circuit_delta_L2=0.06481653
+Q2 steps=1921024 elapsed=3518.84s fps=261.3 epochs=9380 circuit_delta_L2=0.07656486
+Q2 steps=1953792 elapsed=3639.74s fps=261.6 epochs=9540 circuit_delta_L2=0.03501075
+Q2 steps=1986560 elapsed=3758.83s fps=262.1 epochs=9700 circuit_delta_L2=0.03193862
+Q2 steps=2000896 elapsed=3810.74s fps=262.3 epochs=9770 circuit_delta_L2=0.06904405
+Q2 2000000 hits 1 / 100
+2026-12-31T00:20:50 Verified C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_2000000.zip
+Target 3000000
+Resume C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_2000000.zip 2000896
+Q2 parameters 38963
+Q2 steps=2002944 elapsed=7.53s fps=272.1 epochs=9780 circuit_delta_L2=0.02744663
+Q2 steps=2035712 elapsed=123.28s fps=282.4 epochs=9940 circuit_delta_L2=0.08785072
+Q2 steps=2068480 elapsed=239.62s fps=282.1 epochs=10100 circuit_delta_L2=0.07883173
+Q2 steps=2101248 elapsed=355.13s fps=282.6 epochs=10260 circuit_delta_L2=0.0579769
+Q2 steps=2134016 elapsed=471.21s fps=282.5 epochs=10420 circuit_delta_L2=0.06037213
+Q2 steps=2166784 elapsed=586.17s fps=283.0 epochs=10580 circuit_delta_L2=0.04382761
+Q2 steps=2199552 elapsed=700.07s fps=283.8 epochs=10740 circuit_delta_L2=0.0505637
+Q2 steps=2232320 elapsed=814.71s fps=284.1 epochs=10900 circuit_delta_L2=0.04198781
+Q2 steps=2265088 elapsed=928.57s fps=284.5 epochs=11060 circuit_delta_L2=0.03177482
+Q2 steps=2297856 elapsed=1042.98s fps=284.7 epochs=11220 circuit_delta_L2=0.06716996
+Q2 steps=2330624 elapsed=1157.06s fps=285.0 epochs=11380 circuit_delta_L2=0.101008
+Q2 steps=2363392 elapsed=1273.11s fps=284.7 epochs=11540 circuit_delta_L2=0.05339945
+Q2 steps=2396160 elapsed=1386.51s fps=285.1 epochs=11700 circuit_delta_L2=0.05182154
+Q2 steps=2428928 elapsed=1500.28s fps=285.3 epochs=11860 circuit_delta_L2=0.04960412
+Q2 steps=2461696 elapsed=1613.73s fps=285.6 epochs=12020 circuit_delta_L2=0.05150075
+Q2 steps=2494464 elapsed=1730.03s fps=285.3 epochs=12180 circuit_delta_L2=0.03378969
+Q2 steps=2527232 elapsed=1844.11s fps=285.4 epochs=12340 circuit_delta_L2=0.07024028
+Q2 steps=2560000 elapsed=1960.74s fps=285.1 epochs=12500 circuit_delta_L2=0.02691372
+Q2 steps=2592768 elapsed=2077.53s fps=284.9 epochs=12660 circuit_delta_L2=0.06357761
+Q2 steps=2625536 elapsed=2191.61s fps=285.0 epochs=12820 circuit_delta_L2=0.02349889
+Q2 steps=2658304 elapsed=2306.94s fps=285.0 epochs=12980 circuit_delta_L2=0.02372997
+Q2 steps=2691072 elapsed=2420.68s fps=285.1 epochs=13140 circuit_delta_L2=0.03087545
+Q2 steps=2723840 elapsed=2534.37s fps=285.3 epochs=13300 circuit_delta_L2=0.1018699
+Q2 steps=2756608 elapsed=2650.92s fps=285.1 epochs=13460 circuit_delta_L2=0.06759737
+Q2 steps=2789376 elapsed=2765.74s fps=285.1 epochs=13620 circuit_delta_L2=0.04822888
+Q2 steps=2822144 elapsed=2882.14s fps=284.9 epochs=13780 circuit_delta_L2=0.05142727
+Q2 steps=2854912 elapsed=2997.86s fps=284.9 epochs=13940 circuit_delta_L2=0.03354476
+Q2 steps=2887680 elapsed=3114.43s fps=284.7 epochs=14100 circuit_delta_L2=0.04930437
+Q2 steps=2920448 elapsed=3230.25s fps=284.7 epochs=14260 circuit_delta_L2=0.04376869
+Q2 steps=2953216 elapsed=3343.95s fps=284.8 epochs=14420 circuit_delta_L2=0.04479667
+Q2 steps=2985984 elapsed=3458.28s fps=284.8 epochs=14580 circuit_delta_L2=0.06929109
+Q2 steps=3000320 elapsed=3508.45s fps=284.9 epochs=14650 circuit_delta_L2=0.03016101
+Q2 3000000 hits 1 / 100
+2026-12-31T01:20:05 Verified C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_3000000.zip
+Target 4000000
+Resume C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_3000000.zip 3000320
+Q2 parameters 38963
+Q2 steps=3002368 elapsed=7.33s fps=279.5 epochs=14660 circuit_delta_L2=0.004711701
+Q2 steps=3035136 elapsed=123.00s fps=283.1 epochs=14820 circuit_delta_L2=0.07400967
+Q2 steps=3067904 elapsed=237.34s fps=284.8 epochs=14980 circuit_delta_L2=0.05385981
+Q2 steps=3100672 elapsed=354.42s fps=283.1 epochs=15140 circuit_delta_L2=0.05374707
+Q2 steps=3133440 elapsed=469.29s fps=283.7 epochs=15300 circuit_delta_L2=0.0302831
+Q2 steps=3166208 elapsed=584.75s fps=283.7 epochs=15460 circuit_delta_L2=0.04284482
+Q2 steps=3198976 elapsed=701.22s fps=283.3 epochs=15620 circuit_delta_L2=0.0340689
+Q2 steps=3231744 elapsed=815.82s fps=283.7 epochs=15780 circuit_delta_L2=0.03488084
+Q2 steps=3264512 elapsed=930.04s fps=284.1 epochs=15940 circuit_delta_L2=0.0798453
+Q2 steps=3297280 elapsed=1044.13s fps=284.4 epochs=16100 circuit_delta_L2=0.03789366
+Q2 steps=3330048 elapsed=1158.67s fps=284.6 epochs=16260 circuit_delta_L2=0.06364036
+Q2 steps=3362816 elapsed=1275.20s fps=284.3 epochs=16420 circuit_delta_L2=0.04069071
+Q2 steps=3395584 elapsed=1390.78s fps=284.2 epochs=16580 circuit_delta_L2=0.04386862
+Q2 steps=3428352 elapsed=1507.57s fps=283.9 epochs=16740 circuit_delta_L2=0.04160984
+Q2 steps=3461120 elapsed=1623.24s fps=283.9 epochs=16900 circuit_delta_L2=0.08314121
+Q2 steps=3493888 elapsed=1738.52s fps=283.9 epochs=17060 circuit_delta_L2=0.09091845
+Q2 steps=3526656 elapsed=1855.00s fps=283.7 epochs=17220 circuit_delta_L2=0.04783275
+Q2 steps=3559424 elapsed=1969.18s fps=283.9 epochs=17380 circuit_delta_L2=0.02730713
+Q2 steps=3592192 elapsed=2084.72s fps=283.9 epochs=17540 circuit_delta_L2=0.04582581
+Q2 steps=3624960 elapsed=2200.38s fps=283.9 epochs=17700 circuit_delta_L2=0.05331336
+Q2 steps=3657728 elapsed=2315.94s fps=283.9 epochs=17860 circuit_delta_L2=0.04804914
+Q2 steps=3690496 elapsed=2432.98s fps=283.7 epochs=18020 circuit_delta_L2=0.06775304
+Q2 steps=3723264 elapsed=2550.32s fps=283.5 epochs=18180 circuit_delta_L2=0.04321719
+Q2 steps=3756032 elapsed=2668.38s fps=283.2 epochs=18340 circuit_delta_L2=0.06043253
+Q2 steps=3788800 elapsed=2785.45s fps=283.1 epochs=18500 circuit_delta_L2=0.06224205
+Q2 steps=3821568 elapsed=2902.49s fps=282.9 epochs=18660 circuit_delta_L2=0.1012618
+Q2 steps=3854336 elapsed=3019.50s fps=282.8 epochs=18820 circuit_delta_L2=0.05391673
+Q2 steps=3887104 elapsed=3136.32s fps=282.7 epochs=18980 circuit_delta_L2=0.06596413
+Q2 steps=3919872 elapsed=3253.80s fps=282.6 epochs=19140 circuit_delta_L2=0.04766915
+Q2 steps=3952640 elapsed=3371.06s fps=282.5 epochs=19300 circuit_delta_L2=0.04819007
+Q2 steps=3985408 elapsed=3488.79s fps=282.4 epochs=19460 circuit_delta_L2=0.1017179
+Q2 steps=4001792 elapsed=3547.44s fps=282.3 epochs=19540 circuit_delta_L2=0.04345709
+Q2 4000000 hits 5 / 100
+2026-12-31T02:19:57 Verified C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_4000000.zip
+Target 5000000
+Resume C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_4000000.zip 4001792
+Q2 parameters 38963
+Q2 steps=4003840 elapsed=7.55s fps=271.4 epochs=19550 circuit_delta_L2=0.01034899
+Q2 steps=4036608 elapsed=124.31s fps=280.1 epochs=19710 circuit_delta_L2=0.07119303
+Q2 steps=4069376 elapsed=241.29s fps=280.1 epochs=19870 circuit_delta_L2=0.03172171
+Q2 steps=4102144 elapsed=358.00s fps=280.3 epochs=20030 circuit_delta_L2=0.0533539
+Q2 steps=4134912 elapsed=473.79s fps=281.0 epochs=20190 circuit_delta_L2=0.05991184
+Q2 steps=4167680 elapsed=588.81s fps=281.7 epochs=20350 circuit_delta_L2=0.03780651
+Q2 steps=4200448 elapsed=703.82s fps=282.3 epochs=20510 circuit_delta_L2=0.06735853
+Q2 steps=4233216 elapsed=821.36s fps=281.8 epochs=20670 circuit_delta_L2=0.05770685
+Q2 steps=4265984 elapsed=938.15s fps=281.6 epochs=20830 circuit_delta_L2=0.06101038
+Q2 steps=4298752 elapsed=1052.65s fps=282.1 epochs=20990 circuit_delta_L2=0.02872471
+Q2 steps=4331520 elapsed=1167.32s fps=282.5 epochs=21150 circuit_delta_L2=0.06588205
+Q2 steps=4364288 elapsed=1283.46s fps=282.4 epochs=21310 circuit_delta_L2=0.1178501
+Q2 steps=4397056 elapsed=1400.14s fps=282.3 epochs=21470 circuit_delta_L2=0.07745123
+Q2 steps=4429824 elapsed=1514.63s fps=282.6 epochs=21630 circuit_delta_L2=0.09258264
+Q2 steps=4462592 elapsed=1630.23s fps=282.7 epochs=21790 circuit_delta_L2=0.1163795
+Q2 steps=4495360 elapsed=1747.51s fps=282.4 epochs=21950 circuit_delta_L2=0.06881518
+Q2 steps=4528128 elapsed=1864.86s fps=282.2 epochs=22110 circuit_delta_L2=0.04207636
+Q2 steps=4560896 elapsed=1981.99s fps=282.1 epochs=22270 circuit_delta_L2=0.03998667
+Q2 steps=4593664 elapsed=2099.64s fps=281.9 epochs=22430 circuit_delta_L2=0.02112829
+Q2 steps=4626432 elapsed=2217.25s fps=281.7 epochs=22590 circuit_delta_L2=0.04720569
+Q2 steps=4659200 elapsed=2334.77s fps=281.6 epochs=22750 circuit_delta_L2=0.03974918
+Q2 steps=4691968 elapsed=2452.07s fps=281.5 epochs=22910 circuit_delta_L2=0.06130294
+Q2 steps=4724736 elapsed=2569.88s fps=281.3 epochs=23070 circuit_delta_L2=0.0551603
+Q2 steps=4757504 elapsed=2686.92s fps=281.3 epochs=23230 circuit_delta_L2=0.08026229
+Q2 steps=4790272 elapsed=2804.87s fps=281.1 epochs=23390 circuit_delta_L2=0.07652697
+Q2 steps=4823040 elapsed=2923.24s fps=280.9 epochs=23550 circuit_delta_L2=0.06942185
+Q2 steps=4855808 elapsed=3038.47s fps=281.1 epochs=23710 circuit_delta_L2=0.02783289
+Q2 steps=4888576 elapsed=3153.85s fps=281.2 epochs=23870 circuit_delta_L2=0.05164916
+Q2 steps=4921344 elapsed=3271.67s fps=281.1 epochs=24030 circuit_delta_L2=0.02997303
+Q2 steps=4954112 elapsed=3389.23s fps=281.0 epochs=24190 circuit_delta_L2=0.07548154
+Q2 steps=4986880 elapsed=3506.72s fps=280.9 epochs=24350 circuit_delta_L2=0.06611248
+Q2 steps=5001216 elapsed=3557.73s fps=280.9 epochs=24420 circuit_delta_L2=0.01572965
+Q2 5000000 hits 2 / 100
+2026-12-31T03:20:00 Verified C:\Users\Administrator\Desktop\panda\panda-quantum-study\checkpoints\formal\Q2\step_5000000.zip
+Q2 5M training and evaluation complete

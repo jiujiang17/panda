@@ -1,0 +1,14 @@
+{
+  "reward": "original",
+  "seed": 42,
+  "envs": 4,
+  "targets": [
+    32768,
+    131072
+  ],
+  "sb3": "2.9.2",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "mujoco": "4.2.0",
+  "source": "3ad0bc73454e43e989b9953ae8dcd3200d91210ec8432a53db2a4261bbdbce02"
+}

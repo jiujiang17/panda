@@ -20,7 +20,10 @@ def write_csv(path, records):
 
 
 def evaluate(root, mode, target, full, env=None):
-    folder = root / mode
+    evaluate_checkpoint(root / mode, mode, target, full, GROUPS[mode], load_policy, env)
+
+
+def evaluate_checkpoint(folder, mode, target, full, env_type, loader, env=None):
     path = folder / f"step_{target}.zip"
     out = folder / f"eval_{target}.csv"
     if out.exists():
@@ -28,11 +31,11 @@ def evaluate(root, mode, target, full, env=None):
     # Use a separate set of targets for the pilot and the formal comparison.
     start, count = (10000, 100) if full else (20000, 32)
     own = env is None
-    env = env or GROUPS[mode]()
-    if type(env) is not GROUPS[mode]:
+    env = env or env_type()
+    if type(env) is not env_type:
         raise ValueError("Checkpoint and observation group do not match")
     try:
-        policy = load_policy(env, path, mode)
+        policy = loader(env, path, mode)
         with ZipFile(path) as z:
             actual = json.loads(z.read("data"))["num_timesteps"]
         results = []

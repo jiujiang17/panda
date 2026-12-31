@@ -1,0 +1,3 @@
+﻿control,target,actual,goals,hits,success_pct,within_10mm,within_80mm,median_min_mm,median_final_mm,median_success_steps,distinct_first,mean_sat_pct,closer300,median300_mm,median_path_m
+absolute,1000000,1001472,100,0,0.0,0,51,78.249,161.399,,100,24.45,100,115.436,1.0868
+delta,1000000,1001472,100,0,0.0,0,0,227.425,341.215,,100,15.22,100,300.312,0.6646

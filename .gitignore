@@ -12,20 +12,10 @@ __pycache__/
 !.env.example
 /.md
 
-# Local training outputs. Keep MuJoCo model/ meshes and scene files in Git.
-**/checkpoints/*
-!**/checkpoints/.gitignore
-logs/
-*.log
-runs/
-wandb/
-*.zip
-*.pt
-*.pth
-*.ckpt
-*.onnx
-*.safetensors
-MUJOCO_LOG.TXT
+# Track checkpoints, metrics and logs. Skip transient writes and process IDs.
+*.partial.zip
+*.tmp
+*.pid
 
 # Local writing and media
 /paper/

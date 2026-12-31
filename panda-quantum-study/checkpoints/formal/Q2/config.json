@@ -1,0 +1,21 @@
+{
+  "group": "Q2",
+  "seed": 42,
+  "full": true,
+  "envs": 4,
+  "observation_dim": 13,
+  "sha256": {
+    "train.py": "ad6152f2ad8ef90d840dec8dc29da851b07f00a95d000d88bfd17b6d7168456b",
+    "policy.py": "6d210b01b2664913d4b7612b118f7aafc25504d5212a76d850e78be3045a6183",
+    "reach_env.py": "2d831d2ab26da514bb748de782cedcc941b14cc1f4c6dfc64c32a9ab8f2737ad",
+    "reach_reward.py": "62a872cec75a14c515401c66e0873ad091a6ec46fc1483215ee382283dbc41ba",
+    "quantum_layer.py": "000945f15bfc6ba956ce9cd8d20496436746a782fcfe971c622e7634a9a45e09",
+    "third_party/cleanqrl/circuit.py": "42518d2bd5cce10171b08a9f03db623d91fa911b29828f3ce196e2fde8b73224",
+    "model/panda.xml": "96a78978287e352711161ec3aea19762c2bcb4adeaf2ba47100d6c0475a0ce4d",
+    "model/scene.xml": "8cbb88789f3aa2aa29956bf472620daa57dc209595c3f638af71a787a9043901",
+    "uv.lock": "f0220c1615254602de354e718be82389d65d01b810f28c594a7e1e727f2e053d",
+    "variants.py": "17017b098bacdcb28ce47c92cabd55a8c87eac17b3c03947f773772543f71b08",
+    "study.py": "725daa4e17ea24c8d86e31bf376028ba85eb36405cfffb8b7f36728958e2d882",
+    "checkpoint.py": "ed9f7679f5629b01c9874861a895be9b574bdd0531575a75833f0488b548c0cd"
+  }
+}

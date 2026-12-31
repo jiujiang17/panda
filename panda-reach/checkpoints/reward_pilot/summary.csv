@@ -1,0 +1,5 @@
+﻿reward,target,actual,goals,hits,success_pct,within_10mm,within_80mm,median_min_mm,median_final_mm,median_success_steps,median_path_m
+original,32768,32768,32,0,0.0,0,0,447.161,656.207,,0.3275
+original,131072,131072,32,0,0.0,0,0,392.749,677.296,,0.5158
+progress,32768,32768,32,0,0.0,0,0,442.645,836.577,,0.6674
+progress,131072,131072,32,0,0.0,0,0,433.371,574.889,,0.4049

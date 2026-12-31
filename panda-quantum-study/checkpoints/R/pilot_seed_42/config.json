@@ -1,0 +1,26 @@
+{
+  "group": "R",
+  "seed": 42,
+  "pilot": true,
+  "alpha": 0.1,
+  "envs": 4,
+  "control": "absolute",
+  "observation_dim": 13,
+  "feedback": false,
+  "test_start": 20000,
+  "test_count": 32,
+  "sha256": {
+    "train_residual.py": "4d4e4912851d446fe30a256209ff30834af028b8be5396bcac7e23314b4830e6",
+    "residual_policy.py": "07c95b2b6e0eac0998ea67e5038fe965125450ec0922612270b08424eb763dab",
+    "checkpoint.py": "ed9f7679f5629b01c9874861a895be9b574bdd0531575a75833f0488b548c0cd",
+    "evaluate.py": "1bbb7ac9d983c65a69d206c8314c6d113681ec9bfd6620d6fa80fdd8fbcc540e",
+    "reach_env.py": "2d831d2ab26da514bb748de782cedcc941b14cc1f4c6dfc64c32a9ab8f2737ad",
+    "reach_reward.py": "62a872cec75a14c515401c66e0873ad091a6ec46fc1483215ee382283dbc41ba",
+    "policy.py": "6d210b01b2664913d4b7612b118f7aafc25504d5212a76d850e78be3045a6183",
+    "train.py": "ad6152f2ad8ef90d840dec8dc29da851b07f00a95d000d88bfd17b6d7168456b",
+    "third_party/cleanqrl/circuit.py": "42518d2bd5cce10171b08a9f03db623d91fa911b29828f3ce196e2fde8b73224",
+    "model/panda.xml": "96a78978287e352711161ec3aea19762c2bcb4adeaf2ba47100d6c0475a0ce4d",
+    "model/scene.xml": "8cbb88789f3aa2aa29956bf472620daa57dc209595c3f638af71a787a9043901",
+    "uv.lock": "f0220c1615254602de354e718be82389d65d01b810f28c594a7e1e727f2e053d"
+  }
+}

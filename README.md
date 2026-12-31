@@ -1,5 +1,7 @@
 # Panda 机械臂强化学习
 
+**换电脑或新开对话时，先读 [AGENTS.md 项目交接与对话纪要](AGENTS.md)。** 当前实验为 R 和 Q3，具体参数、断点续训和回放见 [量子实验说明](panda-quantum-study/README.md)。
+
 整个 `panda` 目录共用一个 Git 仓库。每台电脑各克隆一份，可以在同一版本上同时训练不同模型。用 VS Code 打开最外层的 `panda`，在所选实验目录中运行命令。
 
 | 目录 | 用途 |
@@ -12,27 +14,27 @@
 
 ## 第二台电脑首次训练
 
-安装 Git 和 uv。在准备存放工程的父目录打开终端，将下方的 `<仓库地址>` 换成新仓库的克隆地址。假设第一台电脑正在训练 Q2，第二台电脑可以独立训练 C 组。
+安装 Git 和 uv。在准备存放工程的父目录打开终端。已有仓库时跳过克隆步骤。
 
 ```powershell
-git clone <仓库地址> panda
+git clone https://github.com/jiujiang17/panda.git panda
 cd panda
 git rev-parse --short HEAD
-cd panda-observation-study
+cd panda-quantum-study
 uv sync --frozen --python 3.12
-uv run --frozen study.py --help
+uv run --frozen train_residual.py --help
 ```
 
-确认环境正常后，以下命令从头训练到累计 500 万步，分别在 100 万和 500 万步保存并评估。
+计划由电脑 1 训练 Q3，电脑 2 训练 R。确认两台电脑代码版本相同后，在各自的终端中只运行分配给自己的那一组。以下为电脑 2 的正式训练命令。
 
 ```powershell
-uv run --frozen study.py --full --group C --until 5
+uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
 ```
 
-模型保存在本机的 `panda-observation-study/checkpoints/observations/C/`。如需接着训练到累计 1000 万步，等上一个进程结束后，在同一目录执行以下命令。
+电脑 1 在同一子目录下使用以下命令。
 
 ```powershell
-uv run --frozen study.py --full --group C --until 10 --resume
+uv run --frozen train_residual.py --group Q3 --steps 10000000 --seed 42
 ```
 
 换实验时进入对应目录，按该目录的说明重新建立虚拟环境。量子实验另有 PennyLane 依赖。
@@ -43,4 +45,14 @@ uv run --frozen study.py --full --group C --until 10 --resume
 2. 训练过程中可以用 `git fetch origin` 查看远程更新。等训练停止再切换版本或拉取代码。续训前核对原实验的代码和配置，部分脚本会校验源文件内容。
 3. 修改代码后，在修改的电脑上用 `git add -- 文件路径` 选中改动，用 `git diff --cached --stat` 检查，再执行 `git commit -m "说明本次修改"` 和 `git push`。另一台电脑执行 `git pull --ff-only` 后才能看到改动。若两边都有独立提交，先合并分支，避免强制推送。
 
-Git 同步源码、依赖锁文件、实验说明和 MuJoCo 仿真资源。各机的虚拟环境、训练日志、`checkpoints/`、新模型压缩包、论文和实验媒体默认留在本机。基础目录已有的两个已跟踪模型仍随仓库分发。若需跨机续训，请单独复制对应实验的完整存档目录和配置，并保留原代码版本。
+Git 可跟踪源码、依赖、仿真资源、模型、日志和评估数据。虚拟环境、缓存、论文、实验媒体和写入中的临时文件留在本机。只有已提交、推送并由另一台机器拉取的文件才会同步。跨机续训时保留同组的完整目录和代码版本，只加载可信来源的模型。
+
+例如，电脑 2 的 R 组停止后，在仓库根目录执行以下命令。电脑 1 将两处 `R` 换成 `Q3`。若远程已经有另一台电脑的新提交，先提交本机结果，再用 `git pull --rebase` 整合并检查，遇到冲突先核查两边的文件。
+
+```powershell
+git add -- panda-quantum-study/checkpoints/R/seed_42 panda-quantum-study/logs/R_seed_42.log
+git diff --cached --stat
+git commit -m "保存 R 组 seed 42 模型、日志和评估"
+git pull --rebase
+git push
+```

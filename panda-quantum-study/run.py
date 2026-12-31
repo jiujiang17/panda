@@ -8,6 +8,8 @@ import mujoco
 import numpy as np
 
 from reach_env import ROOT
+from reach_reward import RelativeReachEnv
+from residual_policy import POLICIES, load_policy as load_residual
 from variants import ENVIRONMENTS as GROUPS, load_policy
 
 
@@ -54,17 +56,24 @@ def main():
                        default=[0.5, 0.3, 0.25])
     goals.add_argument("--random", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--group", choices=GROUPS, default="Q1")
+    parser.add_argument("--group", choices=[*GROUPS, *POLICIES], default="Q1")
+    parser.add_argument("--train-seed", type=int, default=42, help="R/Q3 模型的训练种子")
     parser.add_argument("--steps", type=int, default=32768, help="模型文件标注的计划步数")
     parser.add_argument("--headless", action="store_true", help="无窗口测试")
-    parser.add_argument("--folder", type=Path, default=ROOT / "checkpoints" / "pilot")
+    parser.add_argument("--folder", type=Path, help="旧组指定各组的父目录，R/Q3 指定存档所在目录")
     args = parser.parse_args()
-    weights = args.folder / args.group / f"step_{args.steps}.zip"
+    if args.group in POLICIES:
+        folder = args.folder or ROOT / "checkpoints" / args.group / f"seed_{args.train_seed}"
+        env_type, loader = RelativeReachEnv, load_residual
+    else:
+        folder = (args.folder or ROOT / "checkpoints" / "pilot") / args.group
+        env_type, loader = GROUPS[args.group], load_policy
+    weights = folder / f"step_{args.steps}.zip"
     if not weights.exists():
         parser.error(f"模型不存在 {weights}")
     print("纯 PPO", weights)
-    env = GROUPS[args.group]()
-    policy = load_policy(env, weights, args.group)
+    env = env_type()
+    policy = loader(env, weights, args.group)
     window = nullcontext()
     if not args.headless:
         from mujoco.viewer import launch_passive

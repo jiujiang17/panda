@@ -1,0 +1,22 @@
+{
+  "reward": "progress",
+  "control": "absolute",
+  "offset_rad": null,
+  "seed": 42,
+  "envs": 4,
+  "targets": [
+    1000000,
+    5000000,
+    10000000,
+    20000000,
+    50000000,
+    100000000,
+    200000000,
+    400000000
+  ],
+  "sb3": "2.9.2",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "mujoco": "4.2.0",
+  "source": "8c61fff5d944e7b41b38a39c2742cd9c351392c388d5c75705f816de9621a061"
+}

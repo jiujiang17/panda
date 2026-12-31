@@ -1,6 +1,13 @@
 * text=auto eol=lf
 *.stl binary
 *.zip binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.onnx binary
+*.safetensors binary
+*.log -text
+*.csv -text
 *.obj text eol=lf
 
 # Resume checks may hash raw bytes of experiment sources.

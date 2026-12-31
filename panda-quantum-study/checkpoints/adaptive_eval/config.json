@@ -1,0 +1,39 @@
+{
+  "limits_rad": {
+    "absolute": null,
+    "tight": [
+      0.01,
+      0.04
+    ],
+    "proposed": [
+      0.03,
+      0.1
+    ],
+    "loose": [
+      0.06,
+      0.2
+    ]
+  },
+  "models": {
+    "4573184": {
+      "actual": 4573184,
+      "sha256": "7cf1f3c6245648b189c6241889e2f3cafb5164ace9056f6f50b81caae482943d"
+    },
+    "5000000": {
+      "actual": 5001216,
+      "sha256": "c7ac55cd84cb9742ef4cb1edb521c5c3b2bb41e44c454428d37b292e90821484"
+    }
+  },
+  "selection": "most pooled hits, then smallest pooled median minimum distance",
+  "seeds": {
+    "screen": [
+      10000,
+      10099
+    ],
+    "holdout": [
+      30000,
+      30099
+    ]
+  },
+  "chosen": "loose"
+}
