@@ -1,0 +1,6 @@
+2026-12-31 14:59:07,671 group=R seed=42 parameters=75572 target=32768 pilot=True
+2026-12-31 14:59:09,253 steps=2048 fps=1295.1 epochs=10 actor_loss=-0.00443037 critic_loss=87.1818 explained_variance=0.0038227 mean_abs_correction=0.017439
+2026-12-31 14:59:32,826 steps=32768 fps=1302.7 epochs=160 actor_loss=-0.00343369 critic_loss=2.77853 explained_variance=0.7884 mean_abs_correction=0.201832
+2026-12-31 15:00:06,275 target=32768 hits=0/32 median_min_mm=447.452 mean_saturation=0.000
+2026-12-31 15:00:06,275 Training and evaluation complete at 32768 steps
+2026-12-31 15:00:06,276 total_wall_seconds=60.779

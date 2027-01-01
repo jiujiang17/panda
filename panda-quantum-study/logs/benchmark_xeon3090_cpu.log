@@ -1,0 +1,37 @@
+2026-12-31 15:08:03,856 python=3.11.18 torch=2.6.0+cu124 sb3=2.7.0 numpy=2.4.6 mujoco=4.2.0 pennylane=0.45.1 gymnasium=1.2.3 device=cpu
+2026-12-31 15:08:07,380 R policy=cpu core_output=cpu
+2026-12-31 15:08:07,381 R steps=2048 rollout_s=0.9374 other_s=0.6950 fps=1254.64
+2026-12-31 15:08:09,014 R steps=4096 rollout_s=0.9634 other_s=0.6695 fps=1254.22
+2026-12-31 15:08:10,637 R steps=6144 rollout_s=0.9345 other_s=0.6890 fps=1261.48
+2026-12-31 15:08:12,376 R steps=8192 rollout_s=1.0083 other_s=0.7296 fps=1178.40
+2026-12-31 15:08:14,007 R steps=10240 rollout_s=0.9474 other_s=0.6841 fps=1255.31
+2026-12-31 15:08:15,640 R steps=12288 rollout_s=0.9167 other_s=0.7158 fps=1254.52
+2026-12-31 15:08:17,280 R steps=14336 rollout_s=0.9363 other_s=0.7035 fps=1248.97
+2026-12-31 15:08:18,891 R steps=16384 rollout_s=0.9272 other_s=0.6834 fps=1271.61
+2026-12-31 15:08:20,530 R steps=18432 rollout_s=0.9432 other_s=0.6957 fps=1249.57
+2026-12-31 15:08:22,149 R steps=20480 rollout_s=0.9271 other_s=0.6915 fps=1265.24
+2026-12-31 15:08:23,818 R steps=22528 rollout_s=0.9327 other_s=0.7363 fps=1227.07
+2026-12-31 15:08:25,442 R steps=24576 rollout_s=0.9190 other_s=0.7043 fps=1261.62
+2026-12-31 15:08:27,052 R steps=26624 rollout_s=0.9147 other_s=0.6950 fps=1272.33
+2026-12-31 15:08:28,689 R steps=28672 rollout_s=0.9405 other_s=0.6964 fps=1251.15
+2026-12-31 15:08:30,289 R steps=30720 rollout_s=0.9077 other_s=0.6923 fps=1280.04
+2026-12-31 15:08:31,927 R steps=32768 rollout_s=0.9217 other_s=0.7165 fps=1250.18
+2026-12-31 15:08:31,929 R steps=32768 updates=160 total_s=26.1755 rollout_s=14.9777 other_s=11.1979 fps=1251.86 warm_fps=1251.67
+2026-12-31 15:08:43,746 Q3 policy=cpu core_output=cpu
+2026-12-31 15:08:43,746 Q3 steps=2048 rollout_s=7.2103 other_s=4.1194 fps=180.76
+2026-12-31 15:08:55,291 Q3 steps=4096 rollout_s=7.2852 other_s=4.2594 fps=177.40
+2026-12-31 15:09:06,706 Q3 steps=6144 rollout_s=7.2926 other_s=4.1222 fps=179.42
+2026-12-31 15:09:18,187 Q3 steps=8192 rollout_s=7.2484 other_s=4.2325 fps=178.38
+2026-12-31 15:09:29,560 Q3 steps=10240 rollout_s=7.2131 other_s=4.1595 fps=180.08
+2026-12-31 15:09:41,146 Q3 steps=12288 rollout_s=7.4314 other_s=4.1537 fps=176.78
+2026-12-31 15:09:52,554 Q3 steps=14336 rollout_s=7.3001 other_s=4.1084 fps=179.52
+2026-12-31 15:10:03,860 Q3 steps=16384 rollout_s=7.1537 other_s=4.1519 fps=181.15
+2026-12-31 15:10:15,291 Q3 steps=18432 rollout_s=7.2444 other_s=4.1862 fps=179.17
+2026-12-31 15:10:26,794 Q3 steps=20480 rollout_s=7.2894 other_s=4.2125 fps=178.06
+2026-12-31 15:10:38,482 Q3 steps=22528 rollout_s=7.5255 other_s=4.1632 fps=175.21
+2026-12-31 15:10:50,007 Q3 steps=24576 rollout_s=7.3496 other_s=4.1748 fps=177.71
+2026-12-31 15:11:01,466 Q3 steps=26624 rollout_s=7.3143 other_s=4.1439 fps=178.74
+2026-12-31 15:11:12,974 Q3 steps=28672 rollout_s=7.3247 other_s=4.1827 fps=177.97
+2026-12-31 15:11:24,514 Q3 steps=30720 rollout_s=7.3576 other_s=4.1822 fps=177.47
+2026-12-31 15:11:36,096 Q3 steps=32768 rollout_s=7.3799 other_s=4.2018 fps=176.83
+2026-12-31 15:11:36,097 Q3 steps=32768 updates=160 total_s=183.6743 rollout_s=116.9200 other_s=66.7543 fps=178.40 warm_fps=178.25
