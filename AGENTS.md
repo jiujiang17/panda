@@ -8,10 +8,12 @@
 
 **本机 R 组种子 42 的 1000 万步正式训练和全部 10 次评估已完成。最终 R 成功率 9%，B 为 20%。Q3 本机仅完成短测。** 已有的 Q2 1000 万步训练已完成。遇到“看看效果”，先核对用户指的是哪一组及多少步，再检查对应日志和已完成的评估，避免把短测当成正式结果。
 
-| 电脑 | 计划任务 | 正式模型和评估 | 正式日志 |
+**接手时先核对另一台电脑的 Q3 日志和存档。** 本机 R 的结果已收录在提交 `feb8439`（R组）。[R 正式日志](panda-quantum-study/logs/R_seed_42.log)和 [B、R 逐目标对照](panda-quantum-study/checkpoints/R/seed_42/paired_B_R_10000000.csv)可直接复查。本机没有 Q3 正式文件，不能由此判断另一台电脑的进度。
+
+| 电脑 | 任务及状态 | 正式模型和评估 | 正式日志 |
 | --- | --- | --- | --- |
 | 1，优先用 CPU 较快的机器 | Q3 量子残差 | `checkpoints/Q3/seed_42/` | `logs/Q3_seed_42.log` |
-| 2 | R 经典残差 | `checkpoints/R/seed_42/` | `logs/R_seed_42.log` |
+| 2，双路 Xeon Silver 4110 | R 经典残差，已完成 | `checkpoints/R/seed_42/` | `logs/R_seed_42.log` |
 
 表中路径相对 [panda-quantum-study](panda-quantum-study/)。两台电脑各自克隆同一仓库。训练前在根目录核对 `git status -sb` 和 `git rev-parse HEAD`，然后进入量子子目录。使用 Python 3.12 和 uv。
 
@@ -62,6 +64,30 @@ uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
 
 **讨论结论**　最终价值为 `V = Vc + 0.1 × Vr`。经典主干和残差分支通过同一个价值损失联合更新。两组最后一层残差读出从零开始，初始预测与 B 相同。Actor 为 37,390 个参数，Critic 为 38,182 个参数。量子分支只参与训练中的价值估计，回放时直接用 Actor。见 [策略代码](panda-quantum-study/residual_policy.py) 和 [测试](panda-quantum-study/test_residual_policy.py)。
 
+### 为什么加入残差分支，应该和谁比
+
+**用户问**　“这个R应该和B相比吧”“什么时候考虑加入残差学习”“残差核心是什么”，并指出这条分支很像之前的量子强化学习结构。
+
+**设计动机**　训练种子 42、1000 万步、相同 100 个目标下，B 成功 20 次，Q2 成功 3 次。Q2 直接替换了整个 Critic，参数量从 36,609 降至 1,573，同时引入了四维特征瓶颈。这个实验无法单独判断量子电路的贡献。因此 R 和 Q3 都保留 B 的主干，用额外分支检验价值修正能否改善策略。末端有定位偏差本身不能证明 Critic 估计有误。这里修正的是价值估计，积分补偿则改变 Actor 看到的目标。
+
+| 对照 | 回答的问题 |
+| --- | --- |
+| B 与 R，优先比较 | 增加这条经典残差分支及其 1,573 个参数后，能否改善到点表现？ |
+| R 与 Q3 | 总参数量同为 75,572，保持编码器、读出层和主干结构一致，仅替换核心，量子电路有无额外收益？ |
+| B 与 Q3 | 在经典 PPO 上增加完整量子混合分支后，整体表现如何？ |
+
+[Q2 的价值网络](panda-quantum-study/variants.py)与 [R、Q3 的残差分支](panda-quantum-study/residual_policy.py)都采用 `13 → 64 → 4 → atan → 核心 → 4 → 64 → 1`。其中编码器 1,156 个参数，核心 32 个，读出层 385 个。R 的核心是两层无偏置 4×4 线性变换，每层后接 tanh。Q3 使用四量子比特、两层电路，输出四个 Pauli-Z 期望值。Q2 直接输出价值，R 和 Q3 输出修正量。复用的是结构，两组均从头训练，没有加载已训练的 B 或 Q2 权重。
+
+### 主干与残差分支会不会互相干涉
+
+**用户问**　“残差网络的训练和里一个分支的更新有干涉吗”
+
+**讨论结论**　两条分支参数独立，共用预测误差。设回报目标为 G，单样本误差 `e = Vc + 0.1 × Vr − G`。价值损失 `e²` 对主干输出、残差输出的偏导分别为 `2e`、`0.2e`。例如 G 为 10、Vc 为 8 时，若 Vr 为 0，梯度下降倾向于提高 Vc。若 Vr 为 40，总预测为 12，梯度方向就反过来。零初始化只保证起点一致，0.1 也没有限制修正量的上限。
+
+PPO 通过价值预测计算优势估计（GAE），进而影响 Actor 的更新。当前实现还对全部策略参数一起做梯度范数裁剪，阈值 0.5。触发裁剪时，某条分支的大梯度也会影响其他分支的更新幅度。**这些机制可以解释分支如何相互影响，但现有成功率和轨迹统计无法证明它们导致了 R 后期退化。**
+
+**讨论过但未实施**　可用相同样本对比主干与合成价值对回报目标的误差，记录修正量、各分支梯度范数和裁剪频率。也讨论过预训练后加入残差、冻结主干，或让主干拟合 G、让 `0.1 × Vr` 拟合 `G − Vc.detach()`。分离损失能阻断残差损失直接更新主干，仍可能通过采样、回报目标和全局裁剪互相影响。当前 R、Q3 正式方案仍为从头联合训练。
+
 ### 为什么接近了却不成功
 
 **用户问**　“难道机械臂停在原地的意思吗”
@@ -85,7 +111,15 @@ uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
 
 **约定**　两台电脑使用同一版 master。Git 管理模型、日志、CSV、配置、代码和依赖。虚拟环境、临时文件、论文和实验媒体留在本地。两台电脑分别提交各自组的文件，无需合并模型权重。训练期间可执行 `git fetch`，等进程停止再更新工作区。Git 只同步提交过并推送的文件，不能在另一台机器实时看到未提交的训练进度。详见 [同步操作](README.md)。
 
-## 本次验证和下一步
+### VS Code 提示配置 Git 身份
+
+**用户问**　“怎么配置的？”
+
+本机曾因缺少 Git 提交身份而无法提交。用 `git log -6 --format="%an <%ae>"` 核对最近六次提交后，在当前仓库用 `git config --local user.name` 和 `git config --local user.email` 写入已确认的姓名和邮箱，并验证作者及提交者身份。配置只保存在本机的 `.git/config`，换电脑后不会随仓库同步。可用 `git config --show-origin --get user.name` 和 `git config --show-origin --get user.email` 检查来源。只有希望当前用户的所有项目共用默认身份时才使用 `--global`。提交身份与远程推送认证分开配置。
+
+## 实验记录（按时间顺序）
+
+### 首次并行短测
 
 短测每组 32,768 步，种子 42，测试种子 20000–20031。两组的 32 个目标坐标逐项一致。六项自动测试通过，包括梯度、保存载入和短程续训一致性。
 
@@ -107,7 +141,7 @@ uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
 | R | 1302.7 | 25.16 秒 | 33.45 秒 | 447.45 mm | 约 2 小时 25 分 | [日志](panda-quantum-study/logs/R_xeon4110_pilot_seed_42.log) · [评估](panda-quantum-study/checkpoints/R/xeon4110_pilot_seed_42/eval_32768.csv) |
 | Q3 | 207.6 | 157.84 秒 | 35.77 秒 | 448.50 mm | 约 13 小时 42 分 | [日志](panda-quantum-study/logs/Q3_xeon4110_pilot_seed_42.log) · [评估](panda-quantum-study/checkpoints/Q3/xeon4110_pilot_seed_42/eval_32768.csv) |
 
-按短测速度及 10 次各 100 个目标估算，本机依次运行约 16 小时 7 分。短测每回合均跑满 1500 步，正式评估若提前成功会缩短用时。本机未测并行速度。若沿用双机方案且另一台仍能达到此前短测速率，建议本机负责 R，另一台负责 Q3，本机现已按此分工启动 R。
+按短测速度及 10 次各 100 个目标估算，本机依次运行约 16 小时 7 分。短测每回合均跑满 1500 步，正式评估若提前成功会缩短用时。本机未测并行速度。若沿用双机方案且另一台仍能达到此前短测速率，建议本机负责 R，另一台负责 Q3，后续本机已按此分工完成 R。
 
 ### 2026 年 12 月 31 日 · RTX 3090 与同环境 CPU 测速
 
@@ -124,15 +158,15 @@ uv run --frozen train_residual.py --group R --steps 10000000 --seed 42
 
 ### 2026 年 12 月 31 日 · R 正式训练启动
 
-本机 Xeon Silver 4110 使用项目锁定环境，从头训练 R，代码版本 `aeac752`。用户级服务 `panda-r-seed42.service` 在后台运行，可用 `systemctl --user status panda-r-seed42` 核对。已确认 [正式配置](panda-quantum-study/checkpoints/R/seed_42/config.json) 和首轮 2,048 步恢复存档可读。下一节点评估为累计 100 万步，测试种子 10000–10099，关闭积分补偿。后续以 [正式日志](panda-quantum-study/logs/R_seed_42.log) 和 [模型及评估目录](panda-quantum-study/checkpoints/R/seed_42/) 为准。Q3 留给另一台电脑。
+本机 Xeon Silver 4110 使用项目锁定环境，从头训练 R，代码版本 `aeac752`。用户级服务 `panda-r-seed42.service` 曾在后台运行，可用 `systemctl --user status panda-r-seed42` 核对。已确认 [正式配置](panda-quantum-study/checkpoints/R/seed_42/config.json) 和首轮 2,048 步恢复存档可读。首次评估为累计 100 万步，测试种子 10000–10099，关闭积分补偿。后续以 [正式日志](panda-quantum-study/logs/R_seed_42.log) 和 [模型及评估目录](panda-quantum-study/checkpoints/R/seed_42/) 为准。Q3 留给另一台电脑。
 
 ### 2026 年 12 月 31 日 16:30 · R 已完成 400 万步评估
 
-R 正式训练仍在运行。已核对[日志](panda-quantum-study/logs/R_seed_42.log)与四组存档及 CSV。100、200、300、400 万步分别成功 2、8、4、14 次（各 100 个目标），最近距离中位数依次为 23.46、16.66、18.34、10.47 mm。[400 万步 R](panda-quantum-study/checkpoints/R/seed_42/eval_4000000.csv) 有 47 个目标进入 10 mm，94 个进入 50 mm。[同一步数 Q2](panda-quantum-study/checkpoints/formal/Q2/eval_4000000.csv) 为 5/100，最近距离中位数 17.65 mm。两组目标坐标和实际步数逐项一致。下一步等 500 万步评估完成，与 [B 同步数结果](panda-observation-study/checkpoints/observations/B/eval_5000000.csv) 对照。不要用 Q2 代替 Q3 判断残差分支的量子优势。
+当时 R 正式训练仍在运行。已核对[日志](panda-quantum-study/logs/R_seed_42.log)与四组存档及 CSV。100、200、300、400 万步分别成功 2、8、4、14 次（各 100 个目标），最近距离中位数依次为 23.46、16.66、18.34、10.47 mm。[400 万步 R](panda-quantum-study/checkpoints/R/seed_42/eval_4000000.csv) 有 47 个目标进入 10 mm，94 个进入 50 mm。[同一步数 Q2](panda-quantum-study/checkpoints/formal/Q2/eval_4000000.csv) 为 5/100，最近距离中位数 17.65 mm。两组目标坐标和实际步数逐项一致。随后在 500 万步与 [B 同步数结果](panda-observation-study/checkpoints/observations/B/eval_5000000.csv) 对照。不要用 Q2 代替 Q3 判断残差分支的量子优势。
 
 ### 2026 年 12 月 31 日 16:35 · R 与 B 的 500 万步对照
 
-用户指出 R 应优先跟 B 比。B 与 R 检验增加经典残差的作用，R 与 Q3 检验参数量相同时替换为量子核心的作用。两组训练种子 42，实际均为 5,001,216 步，100 个目标坐标逐项相同。[B](panda-observation-study/checkpoints/observations/B/eval_5000000.csv) 和 [R](panda-quantum-study/checkpoints/R/seed_42/eval_5000000.csv) 各成功 13、15 次，其中共同成功 3 次。最近距离中位数各为 8.58、9.76 mm，路径长度中位数各为 0.754、1.637 m，平均动作饱和比例各为 17.61%、34.74%。R 多命中 2 个目标，尚不能认定有稳定改善。下一个两组共有的评估节点是 1000 万步。
+用户指出 R 应优先跟 B 比。B 与 R 检验增加经典残差的作用，R 与 Q3 检验参数量相同时替换为量子核心的作用。两组训练种子 42，实际均为 5,001,216 步，100 个目标坐标逐项相同。[B](panda-observation-study/checkpoints/observations/B/eval_5000000.csv) 和 [R](panda-quantum-study/checkpoints/R/seed_42/eval_5000000.csv) 各成功 13、15 次，其中共同成功 3 次。最近距离中位数各为 8.58、9.76 mm，路径长度中位数各为 0.754、1.637 m，平均动作饱和比例各为 17.61%、34.74%。R 多命中 2 个目标，尚不能认定有稳定改善。两组共有的 1000 万步评估见下节。
 
 ### 2027 年 1 月 1 日 · R 正式训练完成
 
@@ -147,5 +181,7 @@ R 正式训练仍在运行。已核对[日志](panda-quantum-study/logs/R_seed_4
 | 终止距离中位数 | 17.85 mm | 19.52 mm |
 | 路径长度中位数 | 0.857 m | 0.893 m |
 | 平均动作饱和比例 | 21.56% | 39.32% |
+
+每 100 万步评估一次，R 从 100 万步到 1000 万步的成功数依次为 **2、8、4、14、15、4、1、6、5、9**（每次 100 个目标）。最后一次 R 比 B 多 12 个目标进入 50 mm，却少 11 个目标进入 5 mm，说明接近目标和精确命中需要分开评价。
 
 [逐目标配对](panda-quantum-study/checkpoints/R/seed_42/paired_B_R_10000000.csv)中仅 B 成功 16 个，仅 R 成功 5 个，均成功 4 个。R 在全部 100 个目标上的动作饱和比例都高于 B。R 最佳成功率为 [500 万步](panda-quantum-study/checkpoints/R/seed_42/eval_5000000.csv)的 15%，这 15 个成功目标与最终 9 个没有交集。本次未见残差改善最终成功率，原因待验证。下一步核对另一台机器的 Q3 正式结果，按相同步数和种子比较 B、R、Q3，另做留出集与积分补偿对照。
